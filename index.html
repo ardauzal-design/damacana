@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#FA0050">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="YS Damacana">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="icon" href="https://lh3.googleusercontent.com/2pv3nFogNN8hnYzMA4QeKE-Rj8mC7YlQPJOxuYJy-EwrVUHuqG-CuF5KaPz0seyugb1EVGmGEEe0JHucp0dDGgVyEvk=s60">
+  <link rel="apple-touch-icon" href="https://lh3.googleusercontent.com/2pv3nFogNN8hnYzMA4QeKE-Rj8mC7YlQPJOxuYJy-EwrVUHuqG-CuF5KaPz0seyugb1EVGmGEEe0JHucp0dDGgVyEvk=s60">
+  <title>Yemeksepeti Market · Damacana Takip</title>
+  <style>
+    :root {
+      --ys-pink: #FA0050;
+      --ys-pink-dark: #D60044;
+      --ys-pink-soft: #FFF0F5;
+      --bg: #F6F7F9;
+      --card: #FFFFFF;
+      --text: #1D1D1F;
+      --muted: #6E6E73;
+      --border: #E8E8ED;
+      --success: #00A859;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); touch-action: manipulation; }
+
+    /* Üst Bar */
+    .header {
+      background: linear-gradient(135deg, #FA0050 0%, #E00047 100%);
+      color: #fff; padding: 16px 16px 28px;
+      display: flex; justify-content: space-between; align-items: center;
+      position: sticky; top: 0; z-index: 20;
+      box-shadow: 0 4px 16px rgba(250, 0, 80, 0.22);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 38px; height: 38px; border-radius: 10px; background: #fff;
+      border: 2px solid rgba(255,255,255,0.9);
+      overflow: hidden; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.18); flex-shrink: 0;
+    }
+    .brand-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .brand-text h1 { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -0.2px; }
+    .brand-text span { display: block; font-size: 11px; opacity: 0.92; font-weight: 500; margin-top: 1px; }
+
+    .kilit-btn {
+      background: rgba(255,255,255,0.18); backdrop-filter: blur(6px);
+      color: #fff; border: 1px solid rgba(255,255,255,0.28);
+      border-radius: 999px; padding: 7px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .kilit-btn.acik { background: #fff; color: var(--ys-pink); }
+
+    .container { padding: 0 14px 36px; max-width: 480px; margin: -16px auto 0; position: relative; z-index: 25; }
+
+    /* Özet Kartları */
+    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .stat-card {
+      background: var(--card); border-radius: 16px; padding: 12px 14px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.05); border: 1px solid rgba(0,0,0,0.03);
+    }
+    .stat-label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.3px; }
+    .stat-val { font-size: 24px; font-weight: 900; color: var(--text); margin-top: 2px; }
+    .stat-val.pink { color: var(--ys-pink); }
+
+    /* Ana Kartlar */
+    .card {
+      background: var(--card); padding: 18px; border-radius: 20px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.05); margin-bottom: 12px;
+    }
+
+    label { display: block; font-weight: 700; margin-bottom: 8px; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    .id-input {
+      width: 100%; padding: 15px; font-size: 26px; font-weight: 800; text-align: center;
+      border: 2px solid var(--border); border-radius: 14px; margin-bottom: 16px;
+      letter-spacing: 2px; color: var(--text); background: #FAFAFC; transition: 0.15s;
+    }
+    .id-input:focus { border-color: var(--ys-pink); outline: none; background: #fff; box-shadow: 0 0 0 4px rgba(250,0,80,0.08); }
+
+    .adet-grup { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
+    .adet-btn {
+      padding: 13px 0; font-size: 18px; font-weight: 800; border: 2px solid var(--border);
+      background: #fff; color: var(--text); border-radius: 14px; cursor: pointer; transition: 0.12s;
+    }
+    .adet-btn.aktif { background: var(--ys-pink-soft); color: var(--ys-pink); border-color: var(--ys-pink); }
+
+    .kaydet-btn {
+      width: 100%; padding: 16px; font-size: 16px; font-weight: 800; color: #fff;
+      background: var(--ys-pink); border: none; border-radius: 14px; cursor: pointer;
+      box-shadow: 0 6px 14px rgba(250, 0, 80, 0.28); letter-spacing: 0.3px; transition: 0.12s;
+    }
+    .kaydet-btn:active { transform: scale(0.98); background: var(--ys-pink-dark); }
+    .kaydet-btn:disabled { opacity: 0.6; }
+
+    /* Operasyon Kuralları Akordeon */
+    .kurallar-kart {
+      background: #FFF6F9; border: 1px solid #FFD6E4; border-radius: 16px;
+      margin-bottom: 12px; overflow: hidden;
+    }
+    .kurallar-kart summary {
+      list-style: none; padding: 12px 14px; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 13px; font-weight: 700; color: #B8003A;
+    }
+    .kurallar-kart summary::-webkit-details-marker { display: none; }
+    .kurallar-ok { font-size: 11px; transition: transform 0.2s; }
+    .kurallar-kart[open] .kurallar-ok { transform: rotate(180deg); }
+    .kurallar-icerik {
+      padding: 0 14px 12px; font-size: 12px; color: #4A2531; line-height: 1.45;
+      border-top: 1px solid #FFE3EC;
+    }
+    .kurallar-icerik ul { margin: 8px 0 0; padding-left: 16px; }
+    .kurallar-icerik li { margin-bottom: 5px; }
+    .kurallar-icerik li:last-child { margin-bottom: 0; }
+
+    /* Liste Üst Araç Çubuğu */
+    .liste-ust { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; }
+    .liste-ust h3 { margin: 0; font-size: 15px; font-weight: 800; }
+    .aksiyon-grup { display: flex; gap: 6px; }
+    .mini-btn {
+      border-radius: 10px; padding: 7px 10px; font-size: 12px; font-weight: 700; cursor: pointer; border: none;
+    }
+    .btn-csv { background: var(--ys-pink-soft); color: var(--ys-pink); }
+    .btn-temizle { background: #F2F2F5; color: #555; }
+
+    .arama-input {
+      width: 100%; padding: 11px 14px; font-size: 14px; font-weight: 600;
+      border: 1.5px solid var(--border); border-radius: 12px; margin-bottom: 12px;
+      background: #FAFAFC; color: var(--text);
+    }
+    .arama-input:focus { border-color: var(--ys-pink); outline: none; background: #fff; }
+
+    .kayit-satir {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 0; border-bottom: 1px solid #F2F2F5;
+    }
+    .kayit-satir:last-child { border-bottom: none; padding-bottom: 2px; }
+    .id-kopyala { font-weight: 800; font-size: 16px; color: var(--text); cursor: pointer; }
+    .badge {
+      background: var(--ys-pink-soft); color: var(--ys-pink); font-weight: 800;
+      padding: 3px 8px; border-radius: 8px; font-size: 12px; margin-left: 6px;
+    }
+    .tarih { font-size: 11px; color: var(--muted); margin-top: 3px; display: block; }
+    .sil-btn {
+      background: #F2F2F5; color: #333; border: none; border-radius: 10px;
+      padding: 9px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .sil-btn:active { background: var(--ys-pink); color: #fff; }
+
+    /* Toast Bildirim */
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(90px);
+      background: #1D1D1F; color: #fff; padding: 12px 18px; border-radius: 999px;
+      font-size: 13px; font-weight: 700; z-index: 200; opacity: 0;
+      transition: 0.25s cubic-bezier(0.2, 0.8, 0.2, 1); white-space: nowrap;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+    .toast.goster { transform: translateX(-50%) translateY(0); opacity: 1; }
+    .toast.basari { background: var(--success); }
+    .toast.hata { background: var(--ys-pink); }
+
+    /* Modallar */
+    .modal-arkaplan {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55);
+      backdrop-filter: blur(3px); z-index: 100; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-arkaplan.acik { display: flex; }
+    .modal {
+      background: #fff; width: 100%; max-width: 330px; border-radius: 20px;
+      padding: 22px; text-align: center; box-shadow: 0 14px 36px rgba(0,0,0,0.22);
+    }
+    .modal h4 { margin: 0 0 6px; font-size: 17px; font-weight: 800; }
+    .modal p { margin: 0 0 16px; font-size: 13px; color: var(--muted); line-height: 1.4; }
+    .modal input {
+      width: 100%; padding: 12px; font-size: 22px; text-align: center; letter-spacing: 6px;
+      border: 2px solid var(--border); border-radius: 12px; margin-bottom: 10px; font-weight: 800;
+    }
+    .modal input:focus { border-color: var(--ys-pink); outline: none; }
+    .modal-butonlar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .modal-iptal { background: #F2F2F5; color: #333; border: none; padding: 13px; border-radius: 12px; font-weight: 700; cursor: pointer; }
+    .modal-onay { background: var(--ys-pink); color: #fff; border: none; padding: 13px; border-radius: 12px; font-weight: 700; cursor: pointer; }
+    .sifre-hata { color: var(--ys-pink); font-size: 12px; font-weight: 700; min-height: 16px; margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="brand">
+      <div class="brand-icon">
+        <img src="https://lh3.googleusercontent.com/2pv3nFogNN8hnYzMA4QeKE-Rj8mC7YlQPJOxuYJy-EwrVUHuqG-CuF5KaPz0seyugb1EVGmGEEe0JHucp0dDGgVyEvk=s60" alt="Yemeksepeti Logo">
+      </div>
+      <div class="brand-text">
+        <h1>Yemeksepeti Market</h1>
+        <span>İadeli Damacana Takip</span>
+      </div>
+    </div>
+    <button id="kilitBtn" class="kilit-btn">🔒 Kilitli</button>
+  </div>
+
+  <div class="container">
+    <!-- Özet Sayaçlar -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Bekleyen Kayıt</div>
+        <div id="toplamKayit" class="stat-val">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Toplam Boş Damacana</div>
+        <div id="toplamDamacana" class="stat-val pink">0</div>
+      </div>
+    </div>
+
+    <!-- Hızlı Kayıt Kartı -->
+    <form id="kayitForm" class="card">
+      <label for="riderId">Rider ID</label>
+      <input type="tel" id="riderId" class="id-input" inputmode="numeric" pattern="[0-9]*" placeholder="Örn: 4406639" autocomplete="off" autofocus>
+
+      <label>Getirilen Boş Adedi</label>
+      <div class="adet-grup">
+        <button type="button" class="adet-btn aktif" data-adet="1">1</button>
+        <button type="button" class="adet-btn" data-adet="2">2</button>
+        <button type="button" class="adet-btn" data-adet="3">3</button>
+        <button type="button" class="adet-btn" data-adet="4">4</button>
+      </div>
+
+      <button type="submit" id="kaydetBtn" class="kaydet-btn">KAYDET</button>
+    </form>
+
+    <!-- Operasyon Kuralları Hatırlatıcısı -->
+    <details class="kurallar-kart">
+      <summary>
+        <span>⚠️ En geç gün sonu sayımından önce Lemon'dan kapatın</span>
+        <span class="kurallar-ok">▼</span>
+      </summary>
+      <div class="kurallar-icerik">
+        <ul>
+          <li><strong>Zamanında Kapatma:</strong> Borçlar ideal olarak boş gelince, en geç <strong>gün sonu sayımından önce</strong> Lemon'dan kapatılmalıdır.</li>
+          <li><strong>Fiziki Sayım Uyumu:</strong> Gün sonunda Lemon'daki <em>"Depoda olması gereken boş"</em> sayısı, fiziki boş sayısıyla birebir tutmalıdır.</li>
+          <li><strong>Başka Depo Borçları:</strong> Rider başka depodan kalan boşu getirdiyse, Lemon'daki <strong>turuncu satır</strong> kendi deponuzda kapatılabilir.</li>
+          <li><strong>Tedarikçi İadesi:</strong> PO'ya boş adedi girilirken <strong>irsaliye fotoğrafı</strong> eklemek zorunludur (en fazla 3 fotoğraf).</li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- Bekleyenler Listesi -->
+    <div class="card">
+      <div class="liste-ust">
+        <h3>Bekleyen Kayıtlar</h3>
+        <div class="aksiyon-grup">
+          <button id="csvBtn" class="mini-btn btn-csv">Excel</button>
+          <button id="tumunuSilBtn" class="mini-btn btn-temizle">Tümünü Sil</button>
+        </div>
+      </div>
+
+      <input type="search" id="aramaInput" class="arama-input" inputmode="numeric" placeholder="🔍 Listede Rider ID ara...">
+      <div id="liste">Yükleniyor...</div>
+    </div>
+  </div>
+
+  <!-- Toast Bildirim -->
+  <div id="toast" class="toast"></div>
+
+  <!-- Şifre Modalı -->
+  <div id="sifreModal" class="modal-arkaplan">
+    <div class="modal">
+      <h4>Yönetici Şifresi</h4>
+      <p id="sifreAciklama">Silme işlemi için PIN girin.</p>
+      <input type="password" id="sifreInput" inputmode="numeric" placeholder="••••" autocomplete="off">
+      <div id="sifreHata" class="sifre-hata"></div>
+      <div class="modal-butonlar">
+        <button type="button" id="modalIptal" class="modal-iptal">İptal</button>
+        <button type="button" id="modalOnay" class="modal-onay">Onayla</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Çift Kayıt Uyarı Modalı -->
+  <div id="ciftModal" class="modal-arkaplan">
+    <div class="modal">
+      <h4>⚠️ Çift Kayıt Uyarısı</h4>
+      <p id="ciftMetin">Bu Rider ID az önce kaydedildi. Yine de eklemek istiyor musunuz?</p>
+      <div class="modal-butonlar">
+        <button type="button" id="ciftIptal" class="modal-iptal">İptal</button>
+        <button type="button" id="ciftOnay" class="modal-onay">Evet, Ekle</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, push, onValue, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    // SİLME ŞİFRESİNİ BURADAN DEĞİŞTİREBİLİRSİNİZ
+    const SILME_SIFRESI = "1234";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDfcJu8IcoJqaE6_R9Icy9wt3WBy9Kb_kc",
+      authDomain: "balcova-pano.firebaseapp.com",
+      databaseURL: "https://balcova-pano-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "balcova-pano",
+      storageBucket: "balcova-pano.firebasestorage.app",
+      messagingSenderId: "337497814939",
+      appId: "1:337497814939:web:34f2b9b89a1a94d6ac933e",
+      measurementId: "G-LHFZ31KGDX"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+    const kayitlarRef = ref(db, "damacana_kayitlari");
+
+    let seciliAdet = 1;
+    let tumKayitlar = [];
+    let yetkiliMi = false;
+    let bekleyenIslem = null;
+    let bekleyenCiftKayit = null;
+    let toastTimer = null;
+
+    const form = document.getElementById("kayitForm");
+    const input = document.getElementById("riderId");
+    const kaydetBtn = document.getElementById("kaydetBtn");
+    const liste = document.getElementById("liste");
+    const aramaInput = document.getElementById("aramaInput");
+    const toplamKayitEl = document.getElementById("toplamKayit");
+    const toplamDamacanaEl = document.getElementById("toplamDamacana");
+    const kilitBtn = document.getElementById("kilitBtn");
+    const toastEl = document.getElementById("toast");
+
+    const sifreModal = document.getElementById("sifreModal");
+    const sifreInput = document.getElementById("sifreInput");
+    const sifreHata = document.getElementById("sifreHata");
+    const sifreAciklama = document.getElementById("sifreAciklama");
+
+    const ciftModal = document.getElementById("ciftModal");
+    const ciftMetin = document.getElementById("ciftMetin");
+
+    function toastGoster(mesaj, tip = "") {
+      toastEl.textContent = mesaj;
+      toastEl.className = "toast goster " + tip;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("goster"), 2400);
+    }
+
+    function kilitGuncelle() {
+      kilitBtn.textContent = yetkiliMi ? "🔓 Açık" : "🔒 Kilitli";
+      kilitBtn.classList.toggle("acik", yetkiliMi);
+    }
+
+    kilitBtn.addEventListener("click", () => {
+      if (yetkiliMi) {
+        yetkiliMi = false;
+        kilitGuncelle();
+        toastGoster("Yönetici kilidi kapatıldı");
+      } else {
+        bekleyenIslem = null;
+        sifreAciklama.textContent = "Yönetici kilidini açmak için PIN girin.";
+        sifreModalAc();
+      }
+    });
+
+    function sifreModalAc() {
+      sifreInput.value = "";
+      sifreHata.textContent = "";
+      sifreModal.classList.add("acik");
+      setTimeout(() => sifreInput.focus(), 60);
+    }
+
+    function sifreModalKapat() {
+      sifreModal.classList.remove("acik");
+      bekleyenIslem = null;
+    }
+
+    function islemUygula(islem) {
+      if (!islem) return;
+      if (islem.tip === "tekil") {
+        remove(ref(db, `damacana_kayitlari/${islem.key}`));
+        toastGoster("Kayıt kapatıldı", "basari");
+      } else if (islem.tip === "hepsi") {
+        if (confirm("Listedeki TÜM kayıtlar silinecek. Emin misiniz?")) {
+          remove(kayitlarRef);
+          toastGoster("Tüm kayıtlar temizlendi", "basari");
+        }
+      }
+    }
+
+    function sifreKontrol() {
+      if (sifreInput.value === SILME_SIFRESI) {
+        yetkiliMi = true;
+        kilitGuncelle();
+        const islem = bekleyenIslem;
+        sifreModalKapat();
+        islemUygula(islem);
+      } else {
+        sifreHata.textContent = "Hatalı PIN!";
+        sifreInput.value = "";
+        sifreInput.focus();
+      }
+    }
+
+    document.getElementById("modalIptal").addEventListener("click", sifreModalKapat);
+    document.getElementById("modalOnay").addEventListener("click", sifreKontrol);
+    sifreInput.addEventListener("keydown", (e) => { if (e.key === "Enter") sifreKontrol(); });
+
+    // Adet seçimi
+    document.querySelectorAll(".adet-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        seciliAdet = Number(btn.dataset.adet);
+        document.querySelectorAll(".adet-btn").forEach(b => b.classList.remove("aktif"));
+        btn.classList.add("aktif");
+      });
+    });
+
+    // Veritabanına Kayıt
+    async function veritabaninaKaydet(riderId, adet) {
+      kaydetBtn.disabled = true;
+      try {
+        await push(kayitlarRef, {
+          riderId: riderId,
+          adet: adet,
+          timestamp: Date.now(),
+          tarih: new Date().toLocaleString("tr-TR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })
+        });
+        if (navigator.vibrate) navigator.vibrate(35);
+        toastGoster(`✓ ${riderId} (${adet} boş) kaydedildi`, "basari");
+        input.value = "";
+        seciliAdet = 1;
+        document.querySelectorAll(".adet-btn").forEach((b, i) => b.classList.toggle("aktif", i === 0));
+        input.focus();
+      } catch {
+        toastGoster("Hata: Firebase kurallarını kontrol edin", "hata");
+      } finally {
+        kaydetBtn.disabled = false;
+      }
+    }
+
+    // Form Gönderimi + Çift Kayıt Kontrolü
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const riderId = input.value.trim();
+      if (!riderId) {
+        toastGoster("Lütfen Rider ID girin", "hata");
+        input.focus();
+        return;
+      }
+
+      const ikiDakikaOnce = Date.now() - 2 * 60 * 1000;
+      const yakinKayit = tumKayitlar.find(([, item]) => item.riderId === riderId && (item.timestamp || 0) > ikiDakikaOnce);
+
+      if (yakinKayit) {
+        bekleyenCiftKayit = { riderId, adet: seciliAdet };
+        ciftMetin.textContent = `${riderId} ID'si son 2 dakika içinde zaten kaydedildi. Yine de eklemek istiyor musunuz?`;
+        ciftModal.classList.add("acik");
+        return;
+      }
+
+      veritabaninaKaydet(riderId, seciliAdet);
+    });
+
+    document.getElementById("ciftIptal").addEventListener("click", () => {
+      ciftModal.classList.remove("acik");
+      bekleyenCiftKayit = null;
+    });
+
+    document.getElementById("ciftOnay").addEventListener("click", () => {
+      ciftModal.classList.remove("acik");
+      if (bekleyenCiftKayit) {
+        veritabaninaKaydet(bekleyenCiftKayit.riderId, bekleyenCiftKayit.adet);
+        bekleyenCiftKayit = null;
+      }
+    });
+
+    // Listeyi Çizme
+    function listeyiCiz() {
+      const aranan = aramaInput.value.trim();
+      const filtrelenmis = aranan
+        ? tumKayitlar.filter(([, item]) => String(item.riderId).includes(aranan))
+        : tumKayitlar;
+
+      liste.innerHTML = "";
+      if (!filtrelenmis.length) {
+        liste.innerHTML = `<div style="text-align:center;color:#999;padding:14px 0;font-size:13px;">${aranan ? "Eşleşen Rider ID bulunamadı." : "Bekleyen kayıt yok."}</div>`;
+        return;
+      }
+
+      filtrelenmis.forEach(([key, item]) => {
+        const div = document.createElement("div");
+        div.className = "kayit-satir";
+        div.innerHTML = `
+          <div>
+            <span class="id-kopyala">${item.riderId}</span>
+            <span class="badge">${item.adet} boş</span>
+            <span class="tarih">${item.tarih} · Kopyalamak için ID'ye dokun</span>
+          </div>
+          <button type="button" class="sil-btn">Kapatıldı</button>
+        `;
+
+        div.querySelector(".id-kopyala").addEventListener("click", () => {
+          navigator.clipboard?.writeText(item.riderId);
+          toastGoster(`📋 ${item.riderId} kopyalandı`);
+        });
+
+        div.querySelector(".sil-btn").addEventListener("click", () => {
+          if (yetkiliMi) {
+            islemUygula({ tip: "tekil", key });
+          } else {
+            bekleyenIslem = { tip: "tekil", key };
+            sifreAciklama.textContent = `${item.riderId} kaydını kapatmak için PIN girin.`;
+            sifreModalAc();
+          }
+        });
+
+        liste.appendChild(div);
+      });
+    }
+
+    aramaInput.addEventListener("input", listeyiCiz);
+
+    // Tümünü Sil
+    document.getElementById("tumunuSilBtn").addEventListener("click", () => {
+      if (!tumKayitlar.length) return;
+      if (yetkiliMi) {
+        islemUygula({ tip: "hepsi" });
+      } else {
+        bekleyenIslem = { tip: "hepsi" };
+        sifreAciklama.textContent = "Tüm listeyi temizlemek için PIN girin.";
+        sifreModalAc();
+      }
+    });
+
+    // Firebase Dinleyici
+    onValue(kayitlarRef, (snapshot) => {
+      const data = snapshot.val();
+      if (!data) {
+        tumKayitlar = [];
+        toplamKayitEl.textContent = "0";
+        toplamDamacanaEl.textContent = "0";
+      } else {
+        tumKayitlar = Object.entries(data).reverse();
+        const toplamBos = tumKayitlar.reduce((acc, [, item]) => acc + Number(item.adet || 0), 0);
+        toplamKayitEl.textContent = tumKayitlar.length;
+        toplamDamacanaEl.textContent = toplamBos;
+      }
+      listeyiCiz();
+    });
+
+    // Excel (CSV) İndir
+    document.getElementById("csvBtn").addEventListener("click", () => {
+      if (!tumKayitlar.length) return;
+      let csv = "\uFEFFTarih;Rider ID;Adet\n";
+      tumKayitlar.forEach(([, item]) => {
+        csv += `${item.tarih};${item.riderId};${item.adet}\n`;
+      });
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `ys_damacana_${new Date().toISOString().slice(0,10)}.csv`;
+      a.click();
+    });
+  </script>
+</body>
+</html>
