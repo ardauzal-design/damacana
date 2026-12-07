@@ -31,7 +31,7 @@
       background: var(--bg); color: var(--text); touch-action: manipulation;
     }
 
-    /* Giriş Ekranı (Depo + Giriş Şifresi + Mod Seçimi) */
+    /* Giriş Ekranı */
     .giris-ekrani {
       position: fixed; inset: 0; z-index: 300;
       background: linear-gradient(160deg, #FA0050 0%, #C7003E 100%);
@@ -66,6 +66,18 @@
     }
     .depo-select:focus, .giris-sifre-input:focus { border-color: var(--ys-pink); background: #fff; }
     .giris-sifre-grup { margin-top: 12px; }
+
+    .hatirla-satir {
+      display: flex; align-items: center; gap: 8px; margin-top: 12px;
+      cursor: pointer; user-select: none;
+    }
+    .hatirla-satir input[type="checkbox"] {
+      width: 18px; height: 18px; accent-color: var(--ys-pink); cursor: pointer; margin: 0;
+    }
+    .hatirla-satir span {
+      font-size: 13px; font-weight: 600; color: var(--text);
+    }
+
     .depo-hata { color: var(--ys-pink); font-size: 12px; font-weight: 700; margin-top: 8px; min-height: 16px; text-align: center; }
 
     .mod-secenekler { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -278,7 +290,7 @@
 </head>
 <body class="mode-mobile">
 
-  <!-- Giriş Ekranı: Depo + Şifre + Mod Seçimi -->
+  <!-- Giriş Ekranı: Depo + Şifre + Beni Hatırla + Mod Seçimi -->
   <div id="girisEkrani" class="giris-ekrani">
     <div class="giris-kart">
       <div class="giris-logo">
@@ -295,6 +307,12 @@
           <label for="girisSifreInput">Mağaza Giriş Şifresi</label>
           <input type="password" id="girisSifreInput" class="giris-sifre-input" placeholder="Mağaza şifresini girin" autocomplete="off">
         </div>
+
+        <label class="hatirla-satir" style="text-transform:none; letter-spacing:0; margin-bottom:0;">
+          <input type="checkbox" id="beniHatirla" checked>
+          <span>Bu cihazda beni hatırla (tekrar şifre sorma)</span>
+        </label>
+
         <div id="depoHata" class="depo-hata"></div>
       </div>
 
@@ -319,7 +337,7 @@
   <div id="appWrapper" class="app-wrapper gizli">
     <div class="header">
       <div class="header-inner">
-        <div class="brand" id="depoDegistirBtn" title="Mağaza Değiştir">
+        <div class="brand" id="depoDegistirBtn" title="Mağaza Değiştir / Çıkış">
           <div class="brand-icon">
             <img src="https://lh3.googleusercontent.com/2pv3nFogNN8hnYzMA4QeKE-Rj8mC7YlQPJOxuYJy-EwrVUHuqG-CuF5KaPz0seyugb1EVGmGEEe0JHucp0dDGgVyEvk=s60" alt="Yemeksepeti Logo">
           </div>
@@ -464,7 +482,6 @@
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
 
-    // Türkçe karakter ve büyük/küçük harf normalleştirme
     function normalizeEt(metin) {
       return metin.trim().toLocaleLowerCase("tr-TR")
         .replace(/ğ/g, "g").replace(/ü/g, "u").replace(/ş/g, "s")
@@ -477,6 +494,7 @@
     const appWrapper = document.getElementById("appWrapper");
     const depoSelect = document.getElementById("depoSelect");
     const girisSifreInput = document.getElementById("girisSifreInput");
+    const beniHatirlaCheck = document.getElementById("beniHatirla");
     const depoHata = document.getElementById("depoHata");
     const aktifDepoAdEl = document.getElementById("aktifDepoAd");
     const secMobil = document.getElementById("secMobil");
@@ -535,13 +553,6 @@
         uygulamayiAc(window.innerWidth >= 820 ? "desktop" : "mobile");
       }
     });
-
-    // URL (?depo=buca) veya önceki seçimden mağazayı ön seçili getir
-    const urlDepo = new URLSearchParams(window.location.search).get("depo");
-    const baslangicId = urlDepo ? normalizeEt(urlDepo) : localStorage.getItem("ys_depo_id");
-    if (baslangicId && DEPOLAR.some(d => d.id === baslangicId)) {
-      depoSelect.value = baslangicId;
-    }
 
     // Cihaz genişliğine göre önerilen mod etiketi
     if (window.innerWidth >= 820) {
@@ -608,10 +619,7 @@
       });
     }
 
-    function uygulamayiAc(mod) {
-      const depo = girisiDogrula();
-      if (!depo) return;
-
+    function arayuzuGoster(depo, mod) {
       depoyaBaglan(depo);
       modUygula(mod);
       girisEkrani.classList.add("gizli");
@@ -621,11 +629,29 @@
       }
     }
 
+    function uygulamayiAc(mod) {
+      const depo = girisiDogrula();
+      if (!depo) return;
+
+      if (beniHatirlaCheck.checked) {
+        localStorage.setItem("ys_oturum_depo", depo.id);
+        localStorage.setItem("ys_oturum_mod", mod);
+      } else {
+        localStorage.removeItem("ys_oturum_depo");
+        localStorage.removeItem("ys_oturum_mod");
+      }
+
+      arayuzuGoster(depo, mod);
+    }
+
     function modUygula(mod) {
       aktifMod = mod;
       document.body.classList.toggle("mode-desktop", mod === "desktop");
       document.body.classList.toggle("mode-mobile", mod === "mobile");
       modDegistirBtn.textContent = mod === "desktop" ? "📱 Mobil" : "💻 PC";
+      if (localStorage.getItem("ys_oturum_depo")) {
+        localStorage.setItem("ys_oturum_mod", mod);
+      }
     }
 
     secMobil.addEventListener("click", () => uygulamayiAc("mobile"));
@@ -636,13 +662,33 @@
       toastGoster(aktifMod === "desktop" ? "Masaüstü görünümüne geçildi" : "Mobil görünüme geçildi");
     });
 
-    // Üst başlıktaki depo adına tıklayınca giriş ekranına dön
+    // Üst başlıktaki depo adına tıklayınca oturumu kapatıp giriş ekranına dön
     document.getElementById("depoDegistirBtn").addEventListener("click", () => {
+      localStorage.removeItem("ys_oturum_depo");
+      localStorage.removeItem("ys_oturum_mod");
       girisSifreInput.value = "";
       depoHata.textContent = "";
       appWrapper.classList.add("gizli");
       girisEkrani.classList.remove("gizli");
     });
+
+    // SAYFA AÇILDIĞINDA HATIRLANAN OTURUM KONTROLÜ
+    const urlDepo = new URLSearchParams(window.location.search).get("depo");
+    const hatirlananDepoId = localStorage.getItem("ys_oturum_depo");
+    const hatirlananMod = localStorage.getItem("ys_oturum_mod") || (window.innerWidth >= 820 ? "desktop" : "mobile");
+
+    if (hatirlananDepoId && (!urlDepo || normalizeEt(urlDepo) === hatirlananDepoId)) {
+      const kayitliDepo = DEPOLAR.find(d => d.id === hatirlananDepoId);
+      if (kayitliDepo) {
+        depoSelect.value = kayitliDepo.id;
+        arayuzuGoster(kayitliDepo, hatirlananMod);
+      }
+    } else {
+      const baslangicId = urlDepo ? normalizeEt(urlDepo) : localStorage.getItem("ys_depo_id");
+      if (baslangicId && DEPOLAR.some(d => d.id === baslangicId)) {
+        depoSelect.value = baslangicId;
+      }
+    }
 
     function toastGoster(mesaj, tip = "") {
       toastEl.textContent = mesaj;
