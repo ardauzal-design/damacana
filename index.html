@@ -31,36 +31,51 @@
       background: var(--bg); color: var(--text); touch-action: manipulation;
     }
 
-    /* Giriş Mod Seçim Ekranı */
+    /* Giriş Ekranı (Depo + Giriş Şifresi + Mod Seçimi) */
     .giris-ekrani {
       position: fixed; inset: 0; z-index: 300;
       background: linear-gradient(160deg, #FA0050 0%, #C7003E 100%);
       display: flex; align-items: center; justify-content: center;
-      padding: calc(20px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));
+      padding: calc(18px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom));
+      overflow-y: auto;
     }
     .giris-ekrani.gizli { display: none; }
     .giris-kart {
-      background: #fff; width: 100%; max-width: 400px; border-radius: 26px;
-      padding: 28px 22px; text-align: center;
+      background: #fff; width: 100%; max-width: 410px; border-radius: 26px;
+      padding: 24px 20px; text-align: center;
       box-shadow: 0 20px 50px rgba(0,0,0,0.28);
     }
     .giris-logo {
-      width: 64px; height: 64px; border-radius: 16px; margin: 0 auto 14px;
+      width: 58px; height: 58px; border-radius: 15px; margin: 0 auto 12px;
       overflow: hidden; box-shadow: 0 6px 16px rgba(250,0,80,0.28);
       border: 2px solid var(--ys-pink-soft);
     }
     .giris-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .giris-kart h2 { margin: 0 0 6px; font-size: 20px; font-weight: 900; color: var(--text); }
-    .giris-kart p { margin: 0 0 22px; font-size: 13px; color: var(--muted); }
+    .giris-kart h2 { margin: 0 0 4px; font-size: 20px; font-weight: 900; color: var(--text); }
+    .giris-kart p { margin: 0 0 18px; font-size: 13px; color: var(--muted); }
+
+    .depo-secim-alani { text-align: left; margin-bottom: 16px; }
+    .depo-secim-alani label {
+      display: block; font-size: 11px; font-weight: 800; color: var(--muted);
+      text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 6px;
+    }
+    .depo-select, .giris-sifre-input {
+      width: 100%; padding: 13px 14px; font-size: 15px; font-weight: 700;
+      border: 2px solid var(--border); border-radius: 13px; background: #FAFAFC;
+      color: var(--text); outline: none; transition: 0.15s;
+    }
+    .depo-select:focus, .giris-sifre-input:focus { border-color: var(--ys-pink); background: #fff; }
+    .giris-sifre-grup { margin-top: 12px; }
+    .depo-hata { color: var(--ys-pink); font-size: 12px; font-weight: 700; margin-top: 8px; min-height: 16px; text-align: center; }
 
     .mod-secenekler { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .mod-btn {
       background: #FAFAFC; border: 2px solid var(--border); border-radius: 18px;
-      padding: 18px 12px; cursor: pointer; transition: 0.15s; text-align: center;
-      display: flex; flex-direction: column; align-items: center; gap: 8px; position: relative;
+      padding: 16px 10px; cursor: pointer; transition: 0.15s; text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 6px; position: relative;
     }
     .mod-btn:active, .mod-btn:hover { border-color: var(--ys-pink); background: var(--ys-pink-soft); }
-    .mod-ikon { font-size: 32px; line-height: 1; }
+    .mod-ikon { font-size: 30px; line-height: 1; }
     .mod-baslik { font-size: 15px; font-weight: 800; color: var(--text); }
     .mod-aciklama { font-size: 11px; color: var(--muted); line-height: 1.3; }
     .onerilen-etiket {
@@ -79,7 +94,7 @@
     .header {
       background: linear-gradient(135deg, #FA0050 0%, #E00047 100%);
       color: #fff;
-      padding: calc(14px + env(safe-area-inset-top)) 16px 26px;
+      padding: calc(14px + env(safe-area-inset-top)) 14px 26px;
       position: sticky; top: 0; z-index: 20;
       box-shadow: 0 4px 16px rgba(250, 0, 80, 0.22);
     }
@@ -87,7 +102,7 @@
       display: flex; justify-content: space-between; align-items: center;
       margin: 0 auto; width: 100%; max-width: 480px; gap: 8px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; cursor: pointer; }
     .brand-icon {
       width: 38px; height: 38px; border-radius: 10px; background: #fff;
       border: 2px solid rgba(255,255,255,0.9);
@@ -96,14 +111,19 @@
     }
     .brand-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .brand-text { min-width: 0; }
-    .brand-text h1 { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -0.2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .brand-text span { display: block; font-size: 11px; opacity: 0.92; font-weight: 500; margin-top: 1px; }
+    .brand-text h1 { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: -0.2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .depo-rozet {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 11px; font-weight: 700; opacity: 0.96; margin-top: 2px;
+      background: rgba(255,255,255,0.18); padding: 2px 8px; border-radius: 999px;
+      max-width: 175px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
 
     .header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .ust-btn {
       background: rgba(255,255,255,0.18); backdrop-filter: blur(6px);
       color: #fff; border: 1px solid rgba(255,255,255,0.28);
-      border-radius: 999px; padding: 7px 11px; font-size: 12px; font-weight: 700; cursor: pointer;
+      border-radius: 999px; padding: 7px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
       white-space: nowrap;
     }
     .ust-btn.acik { background: #fff; color: var(--ys-pink); }
@@ -258,14 +278,25 @@
 </head>
 <body class="mode-mobile">
 
-  <!-- Giriş Mod Seçim Ekranı -->
+  <!-- Giriş Ekranı: Depo + Şifre + Mod Seçimi -->
   <div id="girisEkrani" class="giris-ekrani">
     <div class="giris-kart">
       <div class="giris-logo">
         <img src="https://lh3.googleusercontent.com/2pv3nFogNN8hnYzMA4QeKE-Rj8mC7YlQPJOxuYJy-EwrVUHuqG-CuF5KaPz0seyugb1EVGmGEEe0JHucp0dDGgVyEvk=s60" alt="Yemeksepeti">
       </div>
       <h2>Damacana Takip</h2>
-      <p>Kullanacağınız ekran görünümünü seçin</p>
+      <p>Mağazanızı seçip giriş şifrenizi yazın</p>
+
+      <div class="depo-secim-alani">
+        <label for="depoSelect">Mağaza / Depo</label>
+        <select id="depoSelect" class="depo-select"></select>
+
+        <div class="giris-sifre-grup">
+          <label for="girisSifreInput">Mağaza Giriş Şifresi</label>
+          <input type="password" id="girisSifreInput" class="giris-sifre-input" placeholder="Mağaza şifresini girin" autocomplete="off">
+        </div>
+        <div id="depoHata" class="depo-hata"></div>
+      </div>
 
       <div class="mod-secenekler">
         <button type="button" id="secMobil" class="mod-btn">
@@ -288,13 +319,13 @@
   <div id="appWrapper" class="app-wrapper gizli">
     <div class="header">
       <div class="header-inner">
-        <div class="brand">
+        <div class="brand" id="depoDegistirBtn" title="Mağaza Değiştir">
           <div class="brand-icon">
             <img src="https://lh3.googleusercontent.com/2pv3nFogNN8hnYzMA4QeKE-Rj8mC7YlQPJOxuYJy-EwrVUHuqG-CuF5KaPz0seyugb1EVGmGEEe0JHucp0dDGgVyEvk=s60" alt="Yemeksepeti Logo">
           </div>
           <div class="brand-text">
             <h1>Yemeksepeti Market</h1>
-            <span>İadeli Damacana Takip</span>
+            <div class="depo-rozet">📍 <span id="aktifDepoAd">Depo</span> ▾</div>
           </div>
         </div>
         <div class="header-actions">
@@ -305,7 +336,7 @@
     </div>
 
     <div class="container">
-      <!-- Sol Kolon (Mobil'de üstte) -->
+      <!-- Sol Kolon -->
       <div class="sol-kolon">
         <div class="stats-grid">
           <div class="stat-card">
@@ -349,7 +380,7 @@
         </details>
       </div>
 
-      <!-- Sağ Kolon (Mobil'de altta, PC'de geniş panel) -->
+      <!-- Sağ Kolon -->
       <div class="sag-kolon">
         <div class="card">
           <div class="liste-ust">
@@ -370,7 +401,7 @@
   <!-- Toast Bildirim -->
   <div id="toast" class="toast"></div>
 
-  <!-- Şifre Modalı -->
+  <!-- Silme Şifresi Modalı -->
   <div id="sifreModal" class="modal-arkaplan">
     <div class="modal">
       <h4>Yönetici Şifresi</h4>
@@ -400,8 +431,24 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getDatabase, ref, push, onValue, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-    // SİLME ŞİFRESİNİ BURADAN DEĞİŞTİREBİLİRSİNİZ
+    // KAYIT SİLME (YÖNETİCİ) ŞİFRESİ
     const SILME_SIFRESI = "1234";
+
+    // MAĞAZA LİSTESİ VE GİRİŞ ŞİFRELERİ
+    const DEPOLAR = [
+      { id: "balcova", ad: "Balçova (İzmir)", tamAd: "Yemeksepeti Market, Balçova (İzmir)", girisSifre: "balcova" },
+      { id: "buca", ad: "Buca (İzmir)", tamAd: "Yemeksepeti Market, Buca (İzmir)", girisSifre: "buca" },
+      { id: "cigli", ad: "Çiğli (İzmir)", tamAd: "Yemeksepeti Market, Çiğli (İzmir)", girisSifre: "cigli" },
+      { id: "mentese", ad: "Menteşe (Muğla)", tamAd: "Yemeksepeti Market, Menteşe (Muğla)", girisSifre: "mentese" },
+      { id: "kusadasi", ad: "Kuşadası (Aydın)", tamAd: "Yemeksepeti Market, Kuşadası (Aydın)", girisSifre: "kusadasi" },
+      { id: "alsancak", ad: "Alsancak (İzmir)", tamAd: "Yemeksepeti Market, Alsancak (İzmir)", girisSifre: "alsancak" },
+      { id: "bornova", ad: "Bornova (İzmir)", tamAd: "Yemeksepeti Market, Bornova (İzmir)", girisSifre: "bornova" },
+      { id: "ege", ad: "Ege Üniversitesi (İzmir)", tamAd: "Yemeksepeti Market, Ege Üniversitesi (İzmir)", girisSifre: "ege" },
+      { id: "gaziemir", ad: "Gaziemir (İzmir)", tamAd: "Yemeksepeti Market, Gaziemir (İzmir)", girisSifre: "gaziemir" },
+      { id: "gumbet", ad: "Gümbet (Muğla)", tamAd: "Yemeksepeti Market, Gümbet (Muğla)", girisSifre: "gumbet" },
+      { id: "imbatli", ad: "İmbatlı (İzmir)", tamAd: "Yemeksepeti Market, İmbatlı (İzmir)", girisSifre: "imbatli" },
+      { id: "pamukkale", ad: "Pamukkale (Denizli)", tamAd: "Yemeksepeti Market, Pamukkale (Denizli)", girisSifre: "pamukkale" }
+    ];
 
     const firebaseConfig = {
       apiKey: "AIzaSyDfcJu8IcoJqaE6_R9Icy9wt3WBy9Kb_kc",
@@ -416,50 +463,25 @@
 
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
-    const kayitlarRef = ref(db, "damacana_kayitlari");
 
-    // Mod Seçimi Mantığı
+    // Türkçe karakter ve büyük/küçük harf normalleştirme
+    function normalizeEt(metin) {
+      return metin.trim().toLocaleLowerCase("tr-TR")
+        .replace(/ğ/g, "g").replace(/ü/g, "u").replace(/ş/g, "s")
+        .replace(/ı/g, "i").replace(/ö/g, "o").replace(/ç/g, "c")
+        .replace(/\s+/g, "");
+    }
+
+    // DOM Elemanları
     const girisEkrani = document.getElementById("girisEkrani");
     const appWrapper = document.getElementById("appWrapper");
+    const depoSelect = document.getElementById("depoSelect");
+    const girisSifreInput = document.getElementById("girisSifreInput");
+    const depoHata = document.getElementById("depoHata");
+    const aktifDepoAdEl = document.getElementById("aktifDepoAd");
     const secMobil = document.getElementById("secMobil");
     const secMasaustu = document.getElementById("secMasaustu");
     const modDegistirBtn = document.getElementById("modDegistirBtn");
-
-    let aktifMod = "mobile";
-
-    // Cihaz genişliğine göre önerilen etiketi göster
-    if (window.innerWidth >= 820) {
-      secMasaustu.classList.add("onerilen");
-    } else {
-      secMobil.classList.add("onerilen");
-    }
-
-    function modUygula(mod) {
-      aktifMod = mod;
-      document.body.classList.toggle("mode-desktop", mod === "desktop");
-      document.body.classList.toggle("mode-mobile", mod === "mobile");
-      modDegistirBtn.textContent = mod === "desktop" ? "📱 Mobil" : "💻 PC";
-      girisEkrani.classList.add("gizli");
-      appWrapper.classList.remove("gizli");
-      if (mod === "mobile") {
-        setTimeout(() => input.focus(), 100);
-      }
-    }
-
-    secMobil.addEventListener("click", () => modUygula("mobile"));
-    secMasaustu.addEventListener("click", () => modUygula("desktop"));
-    modDegistirBtn.addEventListener("click", () => {
-      modUygula(aktifMod === "desktop" ? "mobile" : "desktop");
-      toastGoster(aktifMod === "desktop" ? "Masaüstü görünümüne geçildi" : "Mobil görünüme geçildi");
-    });
-
-    // Uygulama Değişkenleri
-    let seciliAdet = 1;
-    let tumKayitlar = [];
-    let yetkiliMi = false;
-    let bekleyenIslem = null;
-    let bekleyenCiftKayit = null;
-    let toastTimer = null;
 
     const form = document.getElementById("kayitForm");
     const input = document.getElementById("riderId");
@@ -478,6 +500,149 @@
 
     const ciftModal = document.getElementById("ciftModal");
     const ciftMetin = document.getElementById("ciftMetin");
+
+    // Durum Değişkenleri
+    let aktifMod = "mobile";
+    let aktifDepo = null;
+    let aktifKayitlarRef = null;
+    let firebaseDinleyiciKapat = null;
+
+    let seciliAdet = 1;
+    let tumKayitlar = [];
+    let yetkiliMi = false;
+    let bekleyenIslem = null;
+    let bekleyenCiftKayit = null;
+    let toastTimer = null;
+
+    // Mağaza Seçim Kutusunu Doldur
+    depoSelect.innerHTML = `<option value="">-- Mağaza Seçin --</option>`;
+    DEPOLAR.forEach(d => {
+      const opt = document.createElement("option");
+      opt.value = d.id;
+      opt.textContent = d.tamAd;
+      depoSelect.appendChild(opt);
+    });
+
+    depoSelect.addEventListener("change", () => {
+      depoHata.textContent = "";
+      girisSifreInput.value = "";
+      if (depoSelect.value) girisSifreInput.focus();
+    });
+
+    girisSifreInput.addEventListener("input", () => { depoHata.textContent = ""; });
+    girisSifreInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        uygulamayiAc(window.innerWidth >= 820 ? "desktop" : "mobile");
+      }
+    });
+
+    // URL (?depo=buca) veya önceki seçimden mağazayı ön seçili getir
+    const urlDepo = new URLSearchParams(window.location.search).get("depo");
+    const baslangicId = urlDepo ? normalizeEt(urlDepo) : localStorage.getItem("ys_depo_id");
+    if (baslangicId && DEPOLAR.some(d => d.id === baslangicId)) {
+      depoSelect.value = baslangicId;
+    }
+
+    // Cihaz genişliğine göre önerilen mod etiketi
+    if (window.innerWidth >= 820) {
+      secMasaustu.classList.add("onerilen");
+    } else {
+      secMobil.classList.add("onerilen");
+    }
+
+    function girisiDogrula() {
+      const val = depoSelect.value;
+      if (!val) {
+        depoHata.textContent = "Lütfen önce mağazanızı seçin.";
+        depoSelect.focus();
+        return null;
+      }
+
+      const depo = DEPOLAR.find(d => d.id === val);
+      const girilen = normalizeEt(girisSifreInput.value);
+
+      if (!girilen) {
+        depoHata.textContent = "Lütfen mağaza giriş şifresini yazın.";
+        girisSifreInput.focus();
+        return null;
+      }
+
+      if (girilen !== normalizeEt(depo.girisSifre)) {
+        depoHata.textContent = "Hatalı mağaza şifresi!";
+        girisSifreInput.value = "";
+        girisSifreInput.focus();
+        return null;
+      }
+
+      return depo;
+    }
+
+    function depoyaBaglan(depo) {
+      if (firebaseDinleyiciKapat) {
+        firebaseDinleyiciKapat();
+        firebaseDinleyiciKapat = null;
+      }
+
+      aktifDepo = depo;
+      yetkiliMi = false;
+      kilitGuncelle();
+      aktifDepoAdEl.textContent = depo.ad;
+      localStorage.setItem("ys_depo_id", depo.id);
+
+      liste.innerHTML = "<div style='text-align:center;color:#999;padding:18px 0;font-size:13px;'>Yükleniyor...</div>";
+      aktifKayitlarRef = ref(db, `damacana_kayitlari/${depo.id}`);
+
+      firebaseDinleyiciKapat = onValue(aktifKayitlarRef, (snapshot) => {
+        const data = snapshot.val();
+        if (!data) {
+          tumKayitlar = [];
+          toplamKayitEl.textContent = "0";
+          toplamDamacanaEl.textContent = "0";
+        } else {
+          tumKayitlar = Object.entries(data).reverse();
+          const toplamBos = tumKayitlar.reduce((acc, [, item]) => acc + Number(item.adet || 0), 0);
+          toplamKayitEl.textContent = tumKayitlar.length;
+          toplamDamacanaEl.textContent = toplamBos;
+        }
+        listeyiCiz();
+      });
+    }
+
+    function uygulamayiAc(mod) {
+      const depo = girisiDogrula();
+      if (!depo) return;
+
+      depoyaBaglan(depo);
+      modUygula(mod);
+      girisEkrani.classList.add("gizli");
+      appWrapper.classList.remove("gizli");
+      if (mod === "mobile") {
+        setTimeout(() => input.focus(), 100);
+      }
+    }
+
+    function modUygula(mod) {
+      aktifMod = mod;
+      document.body.classList.toggle("mode-desktop", mod === "desktop");
+      document.body.classList.toggle("mode-mobile", mod === "mobile");
+      modDegistirBtn.textContent = mod === "desktop" ? "📱 Mobil" : "💻 PC";
+    }
+
+    secMobil.addEventListener("click", () => uygulamayiAc("mobile"));
+    secMasaustu.addEventListener("click", () => uygulamayiAc("desktop"));
+
+    modDegistirBtn.addEventListener("click", () => {
+      modUygula(aktifMod === "desktop" ? "mobile" : "desktop");
+      toastGoster(aktifMod === "desktop" ? "Masaüstü görünümüne geçildi" : "Mobil görünüme geçildi");
+    });
+
+    // Üst başlıktaki depo adına tıklayınca giriş ekranına dön
+    document.getElementById("depoDegistirBtn").addEventListener("click", () => {
+      girisSifreInput.value = "";
+      depoHata.textContent = "";
+      appWrapper.classList.add("gizli");
+      girisEkrani.classList.remove("gizli");
+    });
 
     function toastGoster(mesaj, tip = "") {
       toastEl.textContent = mesaj;
@@ -498,7 +663,7 @@
         toastGoster("Yönetici kilidi kapatıldı");
       } else {
         bekleyenIslem = null;
-        sifreAciklama.textContent = "Yönetici kilidini açmak için PIN girin.";
+        sifreAciklama.textContent = `${aktifDepo.ad} için yönetici silme PIN'ini girin.`;
         sifreModalAc();
       }
     });
@@ -516,14 +681,14 @@
     }
 
     function islemUygula(islem) {
-      if (!islem) return;
+      if (!islem || !aktifDepo) return;
       if (islem.tip === "tekil") {
-        remove(ref(db, `damacana_kayitlari/${islem.key}`));
+        remove(ref(db, `damacana_kayitlari/${aktifDepo.id}/${islem.key}`));
         toastGoster("Kayıt kapatıldı", "basari");
       } else if (islem.tip === "hepsi") {
-        if (confirm("Listedeki TÜM kayıtlar silinecek. Emin misiniz?")) {
-          remove(kayitlarRef);
-          toastGoster("Tüm kayıtlar temizlendi", "basari");
+        if (confirm(`${aktifDepo.ad} deposundaki TÜM kayıtlar silinecek. Emin misiniz?`)) {
+          remove(aktifKayitlarRef);
+          toastGoster(`${aktifDepo.ad} kayıtları temizlendi`, "basari");
         }
       }
     }
@@ -557,11 +722,13 @@
 
     // Veritabanına Kayıt
     async function veritabaninaKaydet(riderId, adet) {
+      if (!aktifKayitlarRef) return;
       kaydetBtn.disabled = true;
       try {
-        await push(kayitlarRef, {
+        await push(aktifKayitlarRef, {
           riderId: riderId,
           adet: adet,
+          depo: aktifDepo.tamAd,
           timestamp: Date.now(),
           tarih: new Date().toLocaleString("tr-TR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })
         });
@@ -667,39 +834,23 @@
         islemUygula({ tip: "hepsi" });
       } else {
         bekleyenIslem = { tip: "hepsi" };
-        sifreAciklama.textContent = "Tüm listeyi temizlemek için PIN girin.";
+        sifreAciklama.textContent = `${aktifDepo.ad} listesini temizlemek için PIN girin.`;
         sifreModalAc();
       }
     });
 
-    // Firebase Dinleyici
-    onValue(kayitlarRef, (snapshot) => {
-      const data = snapshot.val();
-      if (!data) {
-        tumKayitlar = [];
-        toplamKayitEl.textContent = "0";
-        toplamDamacanaEl.textContent = "0";
-      } else {
-        tumKayitlar = Object.entries(data).reverse();
-        const toplamBos = tumKayitlar.reduce((acc, [, item]) => acc + Number(item.adet || 0), 0);
-        toplamKayitEl.textContent = tumKayitlar.length;
-        toplamDamacanaEl.textContent = toplamBos;
-      }
-      listeyiCiz();
-    });
-
     // Excel (CSV) İndir
     document.getElementById("csvBtn").addEventListener("click", () => {
-      if (!tumKayitlar.length) return;
-      let csv = "\uFEFFTarih;Rider ID;Adet\n";
+      if (!tumKayitlar.length || !aktifDepo) return;
+      let csv = "\uFEFFMağaza;Tarih;Rider ID;Adet\n";
       tumKayitlar.forEach(([, item]) => {
-        csv += `${item.tarih};${item.riderId};${item.adet}\n`;
+        csv += `${aktifDepo.tamAd};${item.tarih};${item.riderId};${item.adet}\n`;
       });
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `ys_damacana_${new Date().toISOString().slice(0,10)}.csv`;
+      a.download = `ys_damacana_${aktifDepo.id}_${new Date().toISOString().slice(0,10)}.csv`;
       a.click();
     });
   </script>
